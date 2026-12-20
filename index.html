@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#230609">
 <title>ZEN GARDEN</title>
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
 <body>
 
@@ -47,5 +50,16 @@
 
 <script src="garden-shop.js"></script>
 <script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("ZEN GARDEN: offline mode ready"))
+            .catch(error => console.error("Service Worker:", error));
+    });
+}
+</script>
+
 </body>
 </html>
