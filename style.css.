@@ -1,0 +1,43 @@
+@media (max-height: 800px) {
+    .screen {
+        padding-top: 10px;
+        padding-bottom: 12px;
+    }
+
+    .logo {
+        margin-top: 20px;
+    }
+
+    .logo h1 {
+        font-size: 46px;
+    }
+
+    .chinese {
+        margin-top: 8px;
+    }
+
+    .landscape {
+        height: 190px;
+        margin-top: 10px;
+    }
+
+    .menu-buttons {
+        margin-top: 8px;
+    }
+
+    .main-button {
+        padding: 14px 10px;
+    }
+
+    .secondary-buttons {
+        margin-top: 9px;
+    }
+
+    .secondary-buttons button {
+        padding: 11px 5px;
+    }
+
+    .motto {
+        margin-top: 12px;
+    }
+}

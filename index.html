@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#230609">
+<title>ZEN GARDEN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="screen" id="homeScreen">
+
+    <div class="top-bar">
+        <div class="resource">⭐ <span id="stars">0</span></div>
+        <div class="resource">🪙 <span id="coins">0</span></div>
+        <button class="settings" id="settingsButton">⚙</button>
+    </div>
+
+    <header class="logo">
+        <p class="small-title">THE ART OF PEACE</p>
+        <h1>ZEN<br>GARDEN</h1>
+        <p class="chinese">禅 の 庭</p>
+    </header>
+
+    <section class="landscape" aria-label="Китайский сад">
+    <video class="menu-video" autoplay muted loop playsinline>
+        <source src="assets/menu-video.mp4" type="video/mp4">
+    </video>
+</section>
+
+    <div class="menu-buttons">
+        <button class="main-button" id="startButton">
+            ▶ НАЧАТЬ ИГРУ
+        </button>
+
+        <div class="secondary-buttons">
+            <button id="gardenButton">🌸 САД</button>
+            <button id="shopButton">🛍 МАГАЗИН</button>
+        </div>
+    </div>
+
+    <p class="motto">Найди гармонию в каждом движении</p>
+
+</div>
+
+<script src="garden-shop.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

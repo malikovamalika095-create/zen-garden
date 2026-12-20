@@ -1,0 +1,567 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #160407;
+    color: #ffe4a8;
+    font-family: Georgia, serif;
+}
+
+.screen {
+    min-height: 100vh;
+    max-width: 500px;
+    margin: auto;
+    padding: 18px 18px 30px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(24, 3, 17, .35),
+            rgba(30, 3, 18, .12) 45%,
+            #19050e 100%
+        ),
+        url("assets/garden.png") center top / cover no-repeat;
+    border: 2px solid #b98a43;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 3;
+}
+
+.resource {
+    padding: 7px 15px;
+    border: 1px solid #d5ad62;
+    border-radius: 25px;
+    background: rgba(38, 9, 20, .8);
+    color: #ffe4a8;
+    font-size: 17px;
+}
+
+.settings {
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #e4bd70;
+    border-radius: 50%;
+    background: rgba(59, 16, 30, .85);
+    color: #ffe4a8;
+    font-size: 23px;
+}
+
+.moon {
+    display: none;
+}
+
+.logo {
+    position: relative;
+    z-index: 2;
+    margin-top: 45px;
+}
+
+.small-title {
+    color: #f3cb83;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px #250313;
+}
+
+.logo h1 {
+    color: #ffe6ae;
+    font-size: clamp(48px, 13vw, 68px);
+    line-height: .95;
+    letter-spacing: 3px;
+    text-shadow:
+        0 0 12px #a84c70,
+        0 3px 8px #250313;
+}
+
+.chinese {
+    font-size: 25px;
+    margin-top: 15px;
+    color: #f4c77c;
+    text-shadow: 0 2px 8px #250313;
+}
+
+.landscape {
+    height: 310px;
+    margin: 20px -18px 0;
+    position: relative;
+    background: transparent;
+    border: none;
+}
+
+.landscape > * {
+    display: none;
+}
+
+.menu-buttons {
+    position: relative;
+    z-index: 3;
+    margin-top: 18px;
+}
+
+.menu-buttons button {
+    color: #ffe7b0;
+    background: linear-gradient(145deg, #9b253d, #4a0b23);
+    border: 2px solid #e4bd70;
+    box-shadow: 0 0 15px rgba(230, 160, 70, .5);
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.main-button {
+    width: 88%;
+    padding: 19px 10px;
+    border-radius: 35px;
+    font-size: 19px !important;
+}
+
+.secondary-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.secondary-buttons button {
+    flex: 1;
+    padding: 15px 5px;
+    border-radius: 25px;
+}
+
+.motto {
+    color: #f1d09a;
+    font-size: 13px;
+    margin-top: 22px;
+    text-shadow: 0 2px 8px #250313;
+}
+@media (max-height: 900px) {
+    .screen {
+        padding: 8px 14px 10px;
+    }
+
+    .top-bar {
+        gap: 7px;
+    }
+
+    .resource {
+        padding: 5px 12px;
+        font-size: 15px;
+    }
+
+    .settings {
+        width: 35px;
+        height: 35px;
+    }
+
+    .logo {
+        margin-top: 12px;
+    }
+
+    .small-title {
+        font-size: 10px;
+        margin-bottom: 5px;
+        letter-spacing: 4px;
+    }
+
+    .logo h1 {
+        font-size: 42px;
+    }
+
+    .chinese {
+        font-size: 21px;
+        margin-top: 5px;
+    }
+
+    .landscape {
+        height: 145px;
+        margin-top: 5px;
+    }
+
+    .menu-buttons {
+        margin-top: 5px;
+    }
+
+    .main-button {
+        padding: 13px 8px;
+    }
+
+    .secondary-buttons {
+        margin-top: 8px;
+        gap: 10px;
+    }
+
+    .secondary-buttons button {
+        padding: 10px 5px;
+    }
+
+    .motto {
+        margin-top: 10px;
+        font-size: 12px;
+    }
+}
+
+/* ===== ZEN GARDEN GAME ===== */
+
+.game-screen {
+    min-height: 100vh;
+    padding: 10px 9px 18px;
+    position: relative;
+    background:
+        linear-gradient(
+            rgba(28, 4, 17, .35),
+            rgba(24, 4, 15, .55)
+        ),
+        url("assets/garden.png") center / cover fixed;
+}
+
+.game-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.back-button {
+    border: 1px solid #e4bd70;
+    background: linear-gradient(145deg, #781b2e, #350814);
+    color: #ffe4a8;
+    border-radius: 12px;
+    padding: 9px 13px;
+    font-size: 18px;
+}
+
+.game-level,
+.game-resources {
+    color: #ffe7b0;
+    background: rgba(48, 7, 19, .9);
+    border: 1px solid #d5ad62;
+    border-radius: 18px;
+    padding: 8px;
+    font-size: 12px;
+}
+
+.game-title {
+    margin: 12px 0 10px;
+    text-align: center;
+    color: #ffe4a8;
+    text-shadow: 0 2px 8px #26000b;
+}
+
+.game-title h2 {
+    font-size: 23px;
+    letter-spacing: 3px;
+}
+
+.game-title p {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.tray-title {
+    display: flex;
+    justify-content: space-between;
+    color: #ffe2a0;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 10px 2px 7px;
+}
+
+.tile-tray {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px;
+    border: 2px solid #d7a64e;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #4b101c, #21050e);
+    box-shadow: 0 4px 15px #17030a;
+}
+
+.tray-slot {
+    aspect-ratio: 1 / 1.15;
+    border: 1px solid #9a713b;
+    border-radius: 7px;
+    background: rgba(15, 5, 12, .65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f9d98e;
+    font-size: clamp(18px, 5vw, 26px);
+}
+
+.tray-slot.filled {
+    background: linear-gradient(145deg, #fff1d2, #cda96c);
+    border: 2px solid #f5d58b;
+    color: #8d1c2a;
+    box-shadow: 0 2px 6px #16030a;
+}
+
+.board-area {
+    width: 100%;
+    height: clamp(340px, 53vh, 470px);
+    margin-top: 14px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(220, 174, 94, .5);
+    border-radius: 18px;
+    background: rgba(30, 5, 17, .2);
+}
+
+.game-board {
+    position: absolute;
+    inset: 5px 2px;
+}
+
+.game-tile {
+    position: absolute;
+    width: 17%;
+    height: 19%;
+    padding: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: 2px solid #a87b3c;
+    border-radius: 9px;
+    background:
+        linear-gradient(145deg, #fff5dd, #e8d0a4 65%, #c29a61);
+    color: #7e1727;
+    box-shadow:
+        0 4px 0 #80552b,
+        0 6px 9px rgba(0, 0, 0, .55),
+        inset 0 0 0 2px rgba(255,255,255,.55);
+    transform: translateZ(0);
+    transition: transform .15s, filter .15s;
+}
+
+.game-tile::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(160, 105, 44, .6);
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.game-tile.free {
+    cursor: pointer;
+}
+
+.game-tile.free:active {
+    transform: translateY(3px);
+}
+
+.game-tile.blocked {
+    filter: brightness(.65);
+    cursor: default;
+}
+
+.game-tile.tile-green {
+    color: #176345;
+}
+
+.game-tile.tile-pink {
+    color: #b72f58;
+}
+
+.game-tile.tile-blue {
+    color: #254c83;
+}
+
+.game-tile.tile-gold {
+    color: #a56a13;
+}
+
+.tile-decoration {
+    font-size: 9px;
+    color: #b17a2e;
+}
+
+.tile-symbol {
+    font-family: Georgia, serif;
+    font-size: clamp(19px, 5.5vw, 29px);
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 0 1px 1px #fff;
+}
+
+.tile-name {
+    font-size: clamp(6px, 1.8vw, 9px);
+    font-weight: bold;
+}
+
+.game-controls {
+    display: flex;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.game-controls button {
+    flex: 1;
+    padding: 12px 4px;
+    border-radius: 22px;
+    border: 2px solid #d5ad62;
+    background: linear-gradient(145deg, #851b32, #380817);
+    color: #ffe4a8;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.game-hint {
+    margin-top: 10px;
+    color: #ffe4a8;
+    font-size: 12px;
+    text-align: center;
+}
+
+.result-screen {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    color: #ffe4a8;
+}
+
+.result-decoration {
+    font-size: 90px;
+    color: #e6bd70;
+}
+
+.result-screen h1 {
+    font-size: 36px;
+}
+
+.result-screen p {
+    text-align: center;
+}
+
+.result-reward {
+    font-size: 20px;
+}
+
+.result-screen .main-button {
+    margin-top: 20px;
+}
+
+@media (max-height: 750px) {
+    .board-area {
+        height: 40vh;
+    }
+
+    .game-title {
+        margin: 7px 0;
+    }
+
+    .game-title h2 {
+        font-size: 19px;
+    }
+}
+/* ===== IMAGE TILES ===== */
+
+.game-tile {
+    padding: 3px;
+    overflow: hidden;
+    border: 2px solid #e4bd70;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #fff5dc, #c99d5c);
+    box-shadow:
+        0 3px 0 #80552b,
+        0 5px 8px rgba(0,0,0,.65),
+        inset 0 0 5px rgba(255,255,255,.8);
+}
+
+.game-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.game-tile.blocked {
+    filter: brightness(.55);
+}
+
+.tray-slot {
+    overflow: hidden;
+    padding: 2px;
+}
+
+.tray-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+/* Чуть больше пространства для поля */
+
+.board-area {
+    background: rgba(25, 4, 13, .45);
+    box-shadow: inset 0 0 20px rgba(0,0,0,.5);
+}
+
+.game-board {
+    overflow: visible;
+}
+/* ===== BIGGER TILES AND 5 SLOTS ===== */
+
+.tile-tray {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+}
+
+.tray-slot {
+    aspect-ratio: 1 / 1.15;
+}
+
+.tray-slot img {
+    transform: scale(1.18);
+}
+
+.board-area {
+    height: clamp(390px, 58vh, 520px);
+}
+
+.game-tile {
+    width: 18%;
+    height: 21%;
+    padding: 2px;
+    border-width: 2px;
+}
+
+.game-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.12);
+}
+
+.game-tile.blocked {
+    filter: brightness(.78);
+}
+
+@media (max-height: 750px) {
+    .board-area {
+        height: 48vh;
+    }
+}
